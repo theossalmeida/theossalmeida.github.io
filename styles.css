@@ -797,17 +797,6 @@ footer {
 .footer-links a:hover { color: var(--accent); }
 
 /* ─────────────────── RESPONSIVE ─────────────────── */
-@media (min-width: 901px) {
-  .pcard--wide {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    align-items: center;
-  }
-
-  .pcard--wide .pcard-bar { grid-column: 1 / -1; }
-  .pcard--wide .pcard-media { border-bottom: 0; border-right: 1px solid var(--border); }
-}
-
 @media (max-width: 900px) {
   .hero-inner {
     grid-template-columns: 1fr;
