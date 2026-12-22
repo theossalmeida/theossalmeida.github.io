@@ -127,6 +127,86 @@
 
     <div class="projects-grid">
 
+      <!-- Pushtopia -->
+      <div class="pcard animate-in">
+        <div class="pcard-bar">
+          <span class="wd wd-r"></span><span class="wd wd-y"></span><span class="wd wd-g"></span>
+          <span class="pcard-file">pushtopia/PushtopiaApp.swift</span>
+        </div>
+        <video class="pcard-media" src="media/pushtopia.mp4" poster="media/pushtopia.webp" width="1280" height="800" aria-label="Os quatro pets do Pushtopia animados: Brita, Boomie, Haze e Bono" muted loop playsinline preload="none"></video>
+        <div class="pcard-body">
+          <div class="pcard-header">
+            <h3 class="pcard-title">Pushtopia</h3>
+            <span class="status status-wip"><span class="status-dot"></span> em breve</span>
+          </div>
+          <p class="pcard-desc">Pet de menu bar para macOS que vive da sua atividade no GitHub: pushes alimentam, workflows verdes curam e reviews mudam o humor. Tem níveis, streaks, sync opcional entre Macs e badges para o README. Versão Windows em desenvolvimento em Rust.</p>
+          <div class="pcard-tags">
+            <span class="ptag ptag-orange">Swift</span>
+            <span class="ptag ptag-blue">SwiftUI</span>
+            <span class="ptag ptag-orange">Rust</span>
+            <span class="ptag ptag-purple">GitHub API</span>
+            <span class="ptag ptag-green">macOS 14+</span>
+          </div>
+          <div class="pcard-links">
+            <a href="https://github.com/theossalmeida/pushtopia-site" target="_blank" class="pcard-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              Landing page
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PTCG Treino -->
+      <div class="pcard animate-in">
+        <div class="pcard-bar">
+          <span class="wd wd-r"></span><span class="wd wd-y"></span><span class="wd wd-g"></span>
+          <span class="pcard-file">engine/game.rs</span>
+        </div>
+        <video class="pcard-media" src="media/ptcg-treino.mp4" poster="media/ptcg-treino.webp" width="1280" height="800" aria-label="Partida contra a IA no PTCG Treino" muted loop playsinline preload="none"></video>
+        <div class="pcard-body">
+          <div class="pcard-header">
+            <h3 class="pcard-title">PTCG Treino</h3>
+            <span class="status status-wip"><span class="status-dot"></span> beta fechado</span>
+          </div>
+          <p class="pcard-desc">Simulador de treino de Pokémon TCG (Standard) contra IA. Motor de regras determinístico em Rust, compilado para WebAssembly, com as 2.199 cartas do formato implementadas e IA por busca em árvore (ISMCTS) em três níveis. Projeto de fã, não oficial.</p>
+          <div class="pcard-tags">
+            <span class="ptag ptag-orange">Rust</span>
+            <span class="ptag ptag-purple">WebAssembly</span>
+            <span class="ptag ptag-blue">React</span>
+            <span class="ptag ptag-blue">TypeScript</span>
+            <span class="ptag ptag-green">ISMCTS</span>
+            <span class="ptag ptag-orange">Cloudflare</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Monitor Widget -->
+      <div class="pcard pcard--wide animate-in">
+        <div class="pcard-bar">
+          <span class="wd wd-r"></span><span class="wd wd-y"></span><span class="wd wd-g"></span>
+          <span class="pcard-file">claude-usage.jsx</span>
+        </div>
+        <img class="pcard-media" src="media/ai-monitor-widget.webp" width="1280" height="800" alt="AI Monitor Widget com dados de exemplo" loading="lazy">
+        <div class="pcard-body">
+          <div class="pcard-header">
+            <h3 class="pcard-title">AI Monitor Widget</h3>
+            <span class="status status-live"><span class="status-dot"></span> open source</span>
+          </div>
+          <p class="pcard-desc">Widget de desktop para macOS que mostra o uso dos planos Claude e Codex por conta, nas janelas de 5h e 7d. Só lê um JSON local do claude-monitor: não toca em credenciais nem acessa a rede.</p>
+          <div class="pcard-tags">
+            <span class="ptag ptag-blue">React / JSX</span>
+            <span class="ptag ptag-purple">Übersicht</span>
+            <span class="ptag ptag-green">macOS</span>
+          </div>
+          <div class="pcard-links">
+            <a href="https://github.com/theossalmeida/ai-monitor-widget" target="_blank" class="pcard-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              Código
+            </a>
+          </div>
+        </div>
+      </div>
+
       <!-- Deuxcerie -->
       <div class="pcard animate-in">
         <div class="pcard-bar">
@@ -175,7 +255,7 @@
             <h3 class="pcard-title">DeuxOrders</h3>
             <span class="status status-live"><span class="status-dot"></span> live</span>
           </div>
-          <p class="pcard-desc">Sistema de gerenciamento de pedidos para pequenos negócios. Clean Architecture com .NET, autenticação JWT, containerização Docker e CI/CD via GitHub Actions.</p>
+          <p class="pcard-desc">Sistema de gerenciamento de pedidos para pequenos negócios. Clean Architecture com .NET, autenticação JWT, Docker e CI/CD via GitHub Actions. Apps web (Next.js) e iOS, e uma camada MCP que permite operar o sistema por agentes de IA.</p>
           <div class="pcard-tags">
             <span class="ptag ptag-green">.NET 10</span>
             <span class="ptag ptag-green">C#</span>
@@ -183,16 +263,26 @@
             <span class="ptag ptag-purple">JWT</span>
             <span class="ptag ptag-blue">Docker</span>
             <span class="ptag ptag-orange">Clean Arch</span>
-            <span class="ptag ptag-gray">Swift</span>
+            <span class="ptag ptag-blue">Next.js</span>
+            <span class="ptag ptag-orange">Swift</span>
+            <span class="ptag ptag-purple">MCP</span>
           </div>
           <div class="pcard-links">
             <a href="https://github.com/theossalmeida/deuxorders-backend" target="_blank" class="pcard-link">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
               Backend
             </a>
+            <a href="https://github.com/theossalmeida/deuxorders-frontend-web" target="_blank" class="pcard-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              Web
+            </a>
             <a href="https://github.com/theossalmeida/deuxorders-frontend-ios" target="_blank" class="pcard-link">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              Frontend
+              iOS
+            </a>
+            <a href="https://github.com/theossalmeida/mcp-deuxorders" target="_blank" class="pcard-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              MCP
             </a>
           </div>
         </div>
@@ -295,24 +385,20 @@
             <h3 class="pcard-title">Timesheet Extractor</h3>
             <span class="status status-live"><span class="status-dot"></span> live</span>
           </div>
-          <p class="pcard-desc">Extração automática de folhas de ponto de PDFs trabalhistas via OCR dual (pdfplumber + Gemini AI). Detecta PDFs nativos, escaneados e híbridos. Gera Excel formatado e CSV PJeCalc com streaming SSE em tempo real.</p>
+          <p class="pcard-desc">Extração automática de folhas de ponto de PDFs trabalhistas via leitura nativa, OCR (Tesseract) e IA como fallback. Detecta PDFs nativos, escaneados e híbridos. Gera Excel formatado e CSV PJeCalc com streaming SSE em tempo real.</p>
           <div class="pcard-tags">
             <span class="ptag ptag-blue">FastAPI</span>
             <span class="ptag ptag-blue">Python</span>
             <span class="ptag ptag-blue">Next.js</span>
             <span class="ptag ptag-green">pdfplumber</span>
-            <span class="ptag ptag-orange">Gemini AI</span>
+            <span class="ptag ptag-orange">Tesseract</span>
             <span class="ptag ptag-purple">SSE Streaming</span>
-            <span class="ptag ptag-purple">Fly.io</span>
+            <span class="ptag ptag-green">PostgreSQL</span>
           </div>
           <div class="pcard-links">
             <a href="https://github.com/theossalmeida/timesheet-ocr-extractor" target="_blank" class="pcard-link">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
               Código
-            </a>
-            <a href="https://timesheet-extractor.fly.dev" target="_blank" class="pcard-link">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Demo
             </a>
           </div>
         </div>

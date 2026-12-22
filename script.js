@@ -129,6 +129,22 @@ function initScrollAnim() {
   document.querySelectorAll('.animate-in, .animate-left').forEach(el => io.observe(el));
 }
 
+/* ─── Project videos ─── */
+function initVideos() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video.pcard-media').forEach(v => { v.controls = true; });
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    });
+  }, { threshold: .25 });
+
+  document.querySelectorAll('video.pcard-media').forEach(v => io.observe(v));
+}
+
 /* ─── Smooth scroll ─── */
 function initScroll() {
   const nav = document.querySelector('nav');
@@ -151,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initParticles();
   initTyping();
   initScrollAnim();
+  initVideos();
   initScroll();
   calcAge();
 });

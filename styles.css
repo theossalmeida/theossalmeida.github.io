@@ -429,6 +429,15 @@ nav {
   color: var(--text-muted);
 }
 
+.pcard-media {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+
 .pcard-body { padding: 1.35rem; }
 
 .pcard-header {
@@ -497,7 +506,7 @@ nav {
 .ptag-purple { color: #bc8cff; background: rgba(188,140,255,.07); border-color: rgba(188,140,255,.2); }
 .ptag-orange { color: #d29922; background: rgba(210,153,34,.07);  border-color: rgba(210,153,34,.2); }
 
-.pcard-links { display: flex; gap: 1rem; align-items: center; }
+.pcard-links { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
 
 .pcard-link {
   display: inline-flex;
@@ -788,6 +797,17 @@ footer {
 .footer-links a:hover { color: var(--accent); }
 
 /* ─────────────────── RESPONSIVE ─────────────────── */
+@media (min-width: 901px) {
+  .pcard--wide {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+  }
+
+  .pcard--wide .pcard-bar { grid-column: 1 / -1; }
+  .pcard--wide .pcard-media { border-bottom: 0; border-right: 1px solid var(--border); }
+}
+
 @media (max-width: 900px) {
   .hero-inner {
     grid-template-columns: 1fr;
