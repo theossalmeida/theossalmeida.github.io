@@ -105,15 +105,15 @@
         <div class="profile-ring"></div>
         <img src="./imgs/theo.jpeg" alt="Theo Santoro" class="profile-img">
       </div>
-      <span class="float-badge fb-1">C# / .NET 8 ⚙️</span>
+      <span class="float-badge fb-1">C# / .NET 10 ⚙️</span>
       <span class="float-badge fb-2">AWS ☁️</span>
       <span class="float-badge fb-3">PostgreSQL 🐘</span>
       <span class="float-badge fb-4">Docker 🐳</span>
       <span class="float-badge fb-5">Python 🐍</span>
-      <span class="float-badge fb-6">Redis 🔴</span>
+      <span class="float-badge fb-6">TypeScript 🔷</span>
       <span class="float-badge fb-7">Clean Arch 🏗️</span>
-      <span class="float-badge fb-8">SQL Server 🗄️</span>
-      <span class="float-badge fb-9">RabbitMQ / Kafka 📨</span>
+      <span class="float-badge fb-8">Next.js ⚛️</span>
+      <span class="float-badge fb-9">GitHub Actions 🔁</span>
     </div>
   </div>
 </section>
@@ -274,55 +274,6 @@
         </details>
       </div>
 
-      <!-- Job Hunter -->
-      <div class="pcard animate-in">
-        <div class="pcard-bar">
-          <span class="wd wd-r"></span><span class="wd wd-y"></span><span class="wd wd-g"></span>
-          <span class="pcard-file">jobhunter/main.py</span>
-        </div>
-        <img class="pcard-media" src="media/job-hunter.webp" width="1280" height="800" alt="Digest por e-mail e currículo gerados pelo Job Hunter com dados de exemplo" loading="lazy">
-        <div class="pcard-body">
-          <div class="pcard-header">
-            <h3 class="pcard-title">Job Hunter</h3>
-            <span class="status status-live"><span class="status-dot"></span> uso pessoal</span>
-          </div>
-          <p class="pcard-desc">Busca vagas três vezes ao dia nos ATS das empresas, pontua a aderência ao perfil com LLM, gera CV e carta em PDF a partir dos fatos do perfil e envia tudo em um digest por e-mail. A candidatura continua manual.</p>
-          <div class="pcard-tags">
-            <span class="ptag ptag-blue">Python</span>
-            <span class="ptag ptag-orange">Claude API</span>
-            <span class="ptag ptag-orange">Jev</span>
-            <span class="ptag ptag-green">Pydantic</span>
-            <span class="ptag ptag-purple">Typst</span>
-            <span class="ptag ptag-purple">GitHub Actions</span>
-          </div>
-        </div>
-        <details class="more pcard-more">
-          <summary class="more-toggle">Detalhes técnicos</summary>
-          <dl class="more-list">
-            <div>
-              <dt>Arquitetura</dt>
-              <dd>Pipeline em Python no GitHub Actions: coleta, filtro, pontuação, geração de PDF e e-mail. O estado fica versionado no próprio repositório, sem servidor nem banco para manter.</dd>
-            </div>
-            <div>
-              <dt>Decisões técnicas</dt>
-              <dd>O modelo responde perguntas tipadas e o código calcula a nota, com tetos para bloqueios como visto e senioridade. Se o modelo principal falha, a pontuação cai para o Claude. O CV só pode usar fatos do perfil.</dd>
-            </div>
-            <div>
-              <dt>Performance</dt>
-              <dd>Filtros baratos de cargo, local e idade rodam antes do LLM, há teto de avaliações por rodada e o perfil usa prompt caching. Vagas repetidas são descartadas por fingerprint.</dd>
-            </div>
-            <div>
-              <dt>Segurança</dt>
-              <dd>Dados de contato são removidos do perfil antes de qualquer chamada a LLM, e as credenciais ficam em secrets do repositório.</dd>
-            </div>
-            <div>
-              <dt>Testes e qualidade</dt>
-              <dd>Saídas estruturadas validadas com Pydantic e testes com fixtures de cada fonte, executados a cada PR.</dd>
-            </div>
-          </dl>
-        </details>
-      </div>
-
       <!-- Deuxcerie -->
       <div class="pcard animate-in">
         <div class="pcard-bar">
@@ -334,7 +285,7 @@
             <h3 class="pcard-title">Deuxcerie</h3>
             <span class="status status-live"><span class="status-dot"></span> live</span>
           </div>
-          <p class="pcard-desc">E-commerce fullstack para confeitaria artesanal. Pagamentos via PIX e cartão, upload de fotos de referência e rastreamento de pedidos em tempo real via webhook.</p>
+          <p class="pcard-desc">E-commerce fullstack para confeitaria artesanal. Pagamentos via PIX e cartão, upload de fotos de referência e confirmação automática do pagamento via webhook.</p>
           <div class="pcard-tags">
             <span class="ptag ptag-blue">Next.js</span>
             <span class="ptag ptag-blue">TypeScript</span>
@@ -556,7 +507,7 @@
             <h3 class="pcard-title">Flight Monitor</h3>
             <span class="status status-live"><span class="status-dot"></span> live</span>
           </div>
-          <p class="pcard-desc">Monitoramento automático de preços de voos no Google Flights com alertas via WhatsApp a cada 30 minutos. Suporta múltiplas rotas, filtros por duração/escalas e rastreamento de mínimos históricos com URLs de compra.</p>
+          <p class="pcard-desc">Monitoramento automático de preços de voos no Google Flights a cada 30 minutos, com alerta via WhatsApp quando surge um novo mínimo. Suporta múltiplas rotas, filtros por duração/escalas e rastreamento de mínimos históricos com URLs de compra.</p>
           <div class="pcard-tags">
             <span class="ptag ptag-blue">Python</span>
             <span class="ptag ptag-blue">Playwright</span>
@@ -601,14 +552,13 @@
             <h3 class="pcard-title">Timesheet Extractor</h3>
             <span class="status status-live"><span class="status-dot"></span> live</span>
           </div>
-          <p class="pcard-desc">Extração automática de folhas de ponto de PDFs trabalhistas via leitura nativa, OCR (Tesseract) e IA como fallback. Detecta PDFs nativos, escaneados e híbridos. Gera Excel formatado e CSV PJeCalc com streaming SSE em tempo real.</p>
+          <p class="pcard-desc">Extração automática de folhas de ponto de PDFs trabalhistas via leitura nativa, OCR (Tesseract) e IA como fallback. Detecta PDFs nativos, escaneados e híbridos. Gera Excel formatado e CSV PJeCalc, com acompanhamento do progresso.</p>
           <div class="pcard-tags">
             <span class="ptag ptag-blue">FastAPI</span>
             <span class="ptag ptag-blue">Python</span>
             <span class="ptag ptag-blue">Next.js</span>
             <span class="ptag ptag-green">pdfplumber</span>
             <span class="ptag ptag-orange">Tesseract</span>
-            <span class="ptag ptag-purple">SSE Streaming</span>
             <span class="ptag ptag-green">PostgreSQL</span>
           </div>
           <div class="pcard-links">
@@ -697,12 +647,11 @@
           </div>
           <span class="exp-period">Jan 2026 — Presente</span>
         </div>
-        <p class="exp-desc">Arquitetura e desenvolvimento do sistema de pedidos: APIs .NET 8 com CQRS-lite, EF Core para escrita (ACID) e Dapper para leitura de alta vazão. Segurança via AWS Cognito (OAuth2/JWT) + AWS IAM, background workers para processamento assíncrono e pipeline CI/CD com Docker.</p>
+        <p class="exp-desc">Arquitetura e desenvolvimento do sistema de pedidos e do e-commerce: API .NET 10 em Clean Architecture com EF Core e PostgreSQL na gestão, Dapper na loja. Autenticação JWT com papéis, background service para lembretes diários e CI/CD com Docker, GitHub Actions e Fly.io.</p>
         <div class="pcard-tags">
-          <span class="ptag ptag-green">.NET 8</span>
+          <span class="ptag ptag-green">.NET 10</span>
           <span class="ptag ptag-green">C#</span>
-          <span class="ptag ptag-orange">CQRS</span>
-          <span class="ptag ptag-blue">AWS Cognito</span>
+          <span class="ptag ptag-orange">PostgreSQL</span>
           <span class="ptag ptag-blue">Docker</span>
           <span class="ptag ptag-purple">Dapper</span>
           <span class="ptag ptag-purple">EF Core</span>
@@ -755,7 +704,7 @@
             </div>
             <div>
               <dt>Achievements</dt>
-              <dd>Aumento salarial de 40% por performance.</dd>
+              <dd>Reconhecimento salarial por performance.</dd>
             </div>
           </dl>
         </details>
@@ -789,7 +738,7 @@
             </div>
             <div>
               <dt>Resultados</dt>
-              <dd>Economia de 20 mil por ano com mais de 50 rotinas desenvolvidas em uma nova plataforma, em menos de 8 meses.</dd>
+              <dd>Economia de US$ 20 mil por ano com mais de 50 rotinas desenvolvidas em uma nova plataforma, em menos de 8 meses.</dd>
               <dd>Pipelines de validação automática em commits e pushes, com mais confiança e agilidade nas entregas.</dd>
             </div>
             <div>
@@ -838,7 +787,7 @@
           <span class="skill-block-label">backend.cs</span>
         </div>
         <div class="skill-chips">
-          <span class="chip">C# / .NET 8</span>
+          <span class="chip">C# / .NET 10</span>
           <span class="chip">ASP.NET Core</span>
           <span class="chip">Java / Spring Boot</span>
           <span class="chip">Python / FastAPI</span>
@@ -854,8 +803,6 @@
         </div>
         <div class="skill-chips">
           <span class="chip">PostgreSQL</span>
-          <span class="chip">SQL Server</span>
-          <span class="chip">Redis</span>
           <span class="chip">Entity Framework Core</span>
           <span class="chip">Dapper</span>
           <span class="chip">SQL Avançado</span>
@@ -868,8 +815,7 @@
           <span class="skill-block-label">cloud.yml</span>
         </div>
         <div class="skill-chips">
-          <span class="chip">AWS (Cognito, EC2, S3)</span>
-          <span class="chip">AWS IAM / RDS</span>
+          <span class="chip">AWS</span>
           <span class="chip">GCP</span>
           <span class="chip">Docker</span>
           <span class="chip">CI/CD (GitHub Actions)</span>
@@ -885,7 +831,6 @@
         </div>
         <div class="skill-chips">
           <span class="chip">Clean Architecture</span>
-          <span class="chip">CQRS</span>
           <span class="chip">RESTful APIs</span>
           <span class="chip">OAuth2 / JWT</span>
           <span class="chip">Pytest / xUnit</span>
