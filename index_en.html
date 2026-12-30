@@ -125,6 +125,31 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Technical details</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Architecture</dt>
+              <dd>Pure, deterministic domain core with no UI or network dependencies, kept apart from services and interface in Swift packages. The Windows/Linux version, in Rust, follows the same contract and is validated against the same fixtures.</dd>
+            </div>
+            <div>
+              <dt>Technical decisions</dt>
+              <dd>Sync across Macs stores sets of facts, not totals. Set union is idempotent and commutative, so retries and out-of-order machines converge to the same progress without double rewards.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>The state of every repository comes from a single GraphQL query. The interval adapts to activity and the remaining rate limit, and FSEvents picks up local Git changes without polling.</dd>
+            </div>
+            <div>
+              <dt>Security</dt>
+              <dd>Device Flow sign-in, with tokens kept only in the Keychain. GitHub calls accept only HTTPS to allowed hosts and refuse redirects. Sync is opt-in and sends HMAC digests instead of commits and repository names.</dd>
+            </div>
+            <div>
+              <dt>Testing and quality</dt>
+              <dd>Around 1,500 tests in Swift and 550 in Rust, with injected clock, network and credential store. CI builds and tests on every push.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- PTCG Treino -->
@@ -149,6 +174,31 @@
             <span class="ptag ptag-orange">Cloudflare</span>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Technical details</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Architecture</dt>
+              <dd>Rules engine in Rust compiled to WebAssembly, running in a Web Worker, with a React interface. The whole match runs in the browser; a Cloudflare Worker with D1 only stores decks and scenarios.</dd>
+            </div>
+            <div>
+              <dt>Technical decisions</dt>
+              <dd>Effects are indexed by normalized card text, so one implementation covers every reprint. A card without a correct implementation is rejected, never approximated. State is cloneable and all randomness comes from a seed, making any match reproducible.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>The hard AI uses ISMCTS with a 400 ms budget per decision. It samples 48 possible worlds from what the player can see, without peeking at hidden information, and runs off the UI thread.</dd>
+            </div>
+            <div>
+              <dt>Security</dt>
+              <dd>Invite-only access with server-side JWT validation. Parameterized queries scoped per user, size and count limits, and a restrictive CSP.</dd>
+            </div>
+            <div>
+              <dt>Testing and quality</dt>
+              <dd>Over 370 engine tests, fuzzing with thousands of matches in CI, and end-to-end tests with Playwright.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- AI Monitor Widget -->
@@ -176,6 +226,23 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Technical details</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Architecture</dt>
+              <dd>Display-only layer: a single JSX file on Übersicht reads the JSON that claude-monitor already maintains. No backend, no build step, no duplicated state.</dd>
+            </div>
+            <div>
+              <dt>Technical decisions</dt>
+              <dd>Data older than 15 minutes is treated as stale. Dragging updates the DOM directly, with no re-render per move, and the position survives restarts.</dd>
+            </div>
+            <div>
+              <dt>Security</dt>
+              <dd>Read-only, with no network access and no credentials. Account emails are masked by default, so it is safe on a shared screen.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- Job Hunter -->
@@ -200,6 +267,31 @@
             <span class="ptag ptag-purple">GitHub Actions</span>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Technical details</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Architecture</dt>
+              <dd>Python pipeline on GitHub Actions: collection, filtering, scoring, PDF generation and email. State is versioned in the repository itself, with no server or database to maintain.</dd>
+            </div>
+            <div>
+              <dt>Technical decisions</dt>
+              <dd>The model answers typed questions and code computes the score, with caps for blockers such as visa and seniority. If the main model fails, scoring falls back to Claude. The CV may only use facts from the profile.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>Cheap title, location and age filters run before the LLM, each run has a scoring cap, and the profile uses prompt caching. Duplicate openings are dropped by fingerprint.</dd>
+            </div>
+            <div>
+              <dt>Security</dt>
+              <dd>Contact details are stripped from the profile before any LLM call, and credentials live in repository secrets.</dd>
+            </div>
+            <div>
+              <dt>Testing and quality</dt>
+              <dd>Structured outputs validated with Pydantic, and tests with fixtures per source, run on every PR.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- Deuxcerie -->
@@ -237,6 +329,27 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Technical details</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Architecture</dt>
+              <dd>Next.js storefront and a .NET API with Minimal APIs, PostgreSQL through Dapper, and images on Cloudflare R2. Both services run in Docker on Fly.io, in São Paulo.</dd>
+            </div>
+            <div>
+              <dt>Technical decisions</dt>
+              <dd>Checkout creates a session, and the order only exists once payment is confirmed. Order, items and transaction are written together or not at all, and repeated events do not duplicate orders.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>Explicit SQL with Dapper, per-route timeouts, and exponential backoff on the client when polling payment status.</dd>
+            </div>
+            <div>
+              <dt>Security</dt>
+              <dd>Prices are checked on the server against the catalog, and the amount paid against the session total. Uploads are validated by file bytes, with per-IP rate limiting and a CSP on the frontend.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- DeuxOrders -->
@@ -281,6 +394,31 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Technical details</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Architecture</dt>
+              <dd>Four-layer Clean Architecture, with business rules inside the entities. Web, iOS and AI agents share the same API; the MCP layer exposes 53 operations without reimplementing any rule.</dd>
+            </div>
+            <div>
+              <dt>Technical decisions</dt>
+              <dd>Amounts stored as integer cents to avoid floating-point errors. Domain events post payments to the cash flow together with the order, and optimistic concurrency stops one edit from overwriting another.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>No-tracking reads, aggregations done in PostgreSQL, composite indexes for listings and trigram indexes for name search. Reference images upload straight to R2 through presigned URLs.</dd>
+            </div>
+            <div>
+              <dt>Security</dt>
+              <dd>JWT with roles, BCrypt password hashing, stricter rate limiting on login and an audit trail for cash flow. On the web, the session lives in an httpOnly, SameSite strict cookie.</dd>
+            </div>
+            <div>
+              <dt>Testing and quality</dt>
+              <dd>Unit tests plus integration tests against a real PostgreSQL in CI, with a separate staging environment and migrations run before each deploy.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- Landing Page -->
@@ -294,13 +432,12 @@
             <h3 class="pcard-title">Deux Landing Page</h3>
             <span class="status status-live"><span class="status-dot"></span> live</span>
           </div>
-          <p class="pcard-desc">Interactive landing page for the Deuxcerie brand. Scroll-triggered animations, custom design system, and Google Gemini AI integration for interactive features.</p>
+          <p class="pcard-desc">Interactive landing page for the Deuxcerie brand. Scroll-triggered animations and a custom design system.</p>
           <div class="pcard-tags">
             <span class="ptag ptag-blue">React</span>
             <span class="ptag ptag-blue">TypeScript</span>
             <span class="ptag ptag-blue">Vite</span>
             <span class="ptag ptag-purple">Tailwind CSS</span>
-            <span class="ptag ptag-orange">Gemini AI</span>
           </div>
           <div class="pcard-links">
             <a href="https://github.com/theossalmeida/deuxcerie-landingpage" target="_blank" class="pcard-link">
@@ -313,6 +450,23 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Technical details</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Architecture</dt>
+              <dd>Single page in React and Vite, built as a static site. All sections live in one file by choice: the scope does not justify more abstraction.</dd>
+            </div>
+            <div>
+              <dt>Technical decisions</dt>
+              <dd>Custom design system with color and typography tokens as CSS variables, applied with Tailwind 4.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>Animations fire only when a section enters the viewport, and images below the fold are lazy loaded.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- Discord Bot -->
@@ -339,6 +493,27 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Technical details</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Architecture</dt>
+              <dd>Asynchronous Python worker with an independent queue per server, packaged in Docker with FFmpeg and deployed on Fly.io.</dd>
+            </div>
+            <div>
+              <dt>Technical decisions</dt>
+              <dd>YouTube audio URLs expire, so the link is resolved again right before playback. If a track fails, the bot says so and moves on to the next one.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>Search fetches only title and link, avoiding a second audio format extraction. Blocking work runs in threads with timeouts, so other servers never stall.</dd>
+            </div>
+            <div>
+              <dt>Security</dt>
+              <dd>Token and cookies come from environment variables, outside the image and Git, and the temporary cookie file has restricted permissions.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- Flight Monitor -->
@@ -367,6 +542,23 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Technical details</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Architecture</dt>
+              <dd>Scheduled Python process: reads routes from a JSON file, queries Google Flights, compares with the lowest saved price and alerts over WhatsApp.</dd>
+            </div>
+            <div>
+              <dt>Technical decisions</dt>
+              <dd>Outbound and return legs are tracked independently, which covers trips returning from another city. Alerts go out only on a new low, with the best date and the purchase link.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>Queries use plain HTTP and only open a Playwright browser when the request fails. An error on one date does not interrupt the others.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- Timesheet Extractor -->
@@ -397,6 +589,31 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Technical details</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Architecture</dt>
+              <dd>Next.js frontend, FastAPI backend, metadata in PostgreSQL and files in a private Cloudflare R2 bucket. Extraction runs in the background and continues even if the user leaves.</dd>
+            </div>
+            <div>
+              <dt>Technical decisions</dt>
+              <dd>The system checks text quality, not just its presence, which catches PDFs with scrambled fonts that look native. AI is only a fallback, with the cost of each call recorded in BRL.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>Uploads in 8 MB chunks for documents up to 200 MB. Files the team has already processed are recognized by hash and reused.</dd>
+            </div>
+            <div>
+              <dt>Security</dt>
+              <dd>Argon2id password hashing, revocable sessions stored only as hashes, attempt throttling and per-team isolation on every query.</dd>
+            </div>
+            <div>
+              <dt>Testing and quality</dt>
+              <dd>Over 350 backend tests, including cross-team isolation on a real PostgreSQL.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
     </div>
@@ -416,6 +633,37 @@
         <div class="exp-top">
           <div>
             <div class="exp-role">Software Engineer</div>
+            <div class="exp-co">Partnr</div>
+          </div>
+          <span class="exp-period">Jun 2026 — Present</span>
+        </div>
+        <p class="exp-desc">Data pipelines, APIs and news automation.</p>
+        <div class="pcard-tags">
+          <span class="ptag ptag-blue">Python</span>
+          <span class="ptag ptag-blue">TypeScript</span>
+          <span class="ptag ptag-green">ETL</span>
+          <span class="ptag ptag-purple">REST APIs</span>
+        </div>
+        <details class="more exp-more">
+          <summary class="more-toggle">See more</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Description</dt>
+              <dd>Development of ETL pipelines, new API routes and integrations that bring new data portals into the company's system.</dd>
+            </div>
+            <div>
+              <dt>Results</dt>
+              <dd>Delivered the news automation, with stories grouped into threads and trending topics.</dd>
+              <dd>Cut the time between a story being published and reaching clients by 75%.</dd>
+            </div>
+          </dl>
+        </details>
+      </div>
+
+      <div class="exp-item animate-left">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Software Engineer</div>
             <div class="exp-co">Deuxcerie</div>
           </div>
           <span class="exp-period">Jan 2026 — Present</span>
@@ -430,6 +678,20 @@
           <span class="ptag ptag-purple">Dapper</span>
           <span class="ptag ptag-purple">EF Core</span>
         </div>
+        <details class="more exp-more">
+          <summary class="more-toggle">See more</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Description</dt>
+              <dd>Sole engineer behind the business: management system (orders, inventory, customers and cash flow), e-commerce and infrastructure.</dd>
+            </div>
+            <div>
+              <dt>Results</dt>
+              <dd>Cut late orders by over 98%.</dd>
+              <dd>Reduced cash closing from 3 days to 1 with automated financial workflows.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <div class="exp-item animate-left">
@@ -448,6 +710,26 @@
           <span class="ptag ptag-purple">Advanced SQL</span>
           <span class="ptag ptag-blue">Data Analysis</span>
         </div>
+        <details class="more exp-more">
+          <summary class="more-toggle">See more</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Description</dt>
+              <dd>Query development and maintenance of the commercial team's data.</dd>
+              <dd>Dashboards for several departments, automating daily routines with reliable data.</dd>
+              <dd>Exploratory analyses to uncover business opportunities.</dd>
+            </div>
+            <div>
+              <dt>Results</dt>
+              <dd>Built a unified table that became the foundation for the company's dashboards and automations, eliminating mismatches between reports.</dd>
+              <dd>Built and maintained dashboards for the CRM and Media teams, with faster daily work and consistent data.</dd>
+            </div>
+            <div>
+              <dt>Achievements</dt>
+              <dd>40% salary raise based on performance.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <div class="exp-item animate-left">
@@ -461,11 +743,32 @@
         <p class="exp-desc">Developed backend tools and Python automation scripts for critical engineering processes. Automated testing with Pytest, Docker environment standardization, and technical documentation for APIs and data flows.</p>
         <div class="pcard-tags">
           <span class="ptag ptag-blue">Python</span>
+          <span class="ptag ptag-green">OrcaFlex</span>
           <span class="ptag ptag-green">Pytest</span>
           <span class="ptag ptag-blue">Docker</span>
           <span class="ptag ptag-orange">Automation</span>
           <span class="ptag ptag-purple">FastAPI</span>
         </div>
+        <details class="more exp-more">
+          <summary class="more-toggle">See more</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Description</dt>
+              <dd>Automations and features for the engineering system, with validations and calculations integrated with OrcaFlex.</dd>
+              <dd>Tests and QA routines to ensure reliable results.</dd>
+              <dd>Automation of routines across several departments.</dd>
+            </div>
+            <div>
+              <dt>Results</dt>
+              <dd>Saved 20k per year with more than 50 routines built on a new platform in under 8 months.</dd>
+              <dd>Automated validation pipelines on commits and pushes, for safer and faster deliveries.</dd>
+            </div>
+            <div>
+              <dt>Achievements</dt>
+              <dd>Two cash awards: for the automation migration and for the engineering management app.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
     </div>

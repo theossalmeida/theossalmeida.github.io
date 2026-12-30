@@ -520,6 +520,98 @@ nav {
 
 .pcard-link:hover { color: var(--accent); }
 
+/* ─────────────────── EXPANDABLE DETAILS ─────────────────── */
+.projects-grid { grid-auto-flow: dense; overflow-anchor: none; }
+
+.pcard { display: flex; flex-direction: column; cursor: pointer; }
+.pcard-body { flex: 1; }
+.pcard-links { cursor: auto; width: fit-content; }
+.pcard.open { grid-column: 1 / -1; }
+.pcard.open:hover { transform: none; }
+
+.exp-item { cursor: pointer; }
+
+.more-toggle {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: fit-content;
+  font-family: var(--mono);
+  font-size: .76rem;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.more-toggle::-webkit-details-marker { display: none; }
+
+.more-toggle::before {
+  content: '+';
+  width: 1ch;
+}
+
+.more[open] > .more-toggle::before { content: '−'; }
+.more-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.more-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.pcard-more { border-top: 1px solid var(--border); }
+.pcard-more > .more-toggle { width: 100%; padding: .8rem 1.35rem; }
+.pcard-more > .more-toggle:focus-visible { outline-offset: -3px; }
+
+.more-list {
+  display: grid;
+  gap: 1.3rem 2.2rem;
+  cursor: auto;
+  animation: more-in .3s ease;
+}
+
+.pcard-more > .more-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  padding: .5rem 1.35rem 1.5rem;
+}
+
+.exp-more > .more-list {
+  max-width: 820px;
+  margin-top: .9rem;
+  padding: 1.2rem 1.35rem;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.more-list dt {
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: .3rem;
+}
+
+.more-list dd { font-size: .88rem; color: #adb6c0; }
+.more-list dd + dd { margin-top: .4rem; }
+
+@keyframes more-in { from { opacity: 0; transform: translateY(-6px); } }
+
+@media (min-width: 901px) {
+  .pcard.open:has(.pcard-media) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .pcard.open > .pcard-bar,
+  .pcard.open > .pcard-more { grid-column: 1 / -1; }
+  .pcard.open > .pcard-media { border-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more-list { animation: none; }
+}
+
 /* ─────────────────── EXPERIENCE ─────────────────── */
 .exp-timeline {
   position: relative;

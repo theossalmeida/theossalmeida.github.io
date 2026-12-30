@@ -145,6 +145,26 @@ function initVideos() {
   document.querySelectorAll('video.pcard-media').forEach(v => io.observe(v));
 }
 
+/* ─── Expandable details ─── */
+function initDetails() {
+  document.querySelectorAll('.pcard, .exp-item').forEach(card => {
+    const details = card.querySelector('.more');
+    if (!details) return;
+
+    details.addEventListener('toggle', () => card.classList.toggle('open', details.open));
+
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, .more-list, video[controls]')) return;
+      if (!e.target.closest('summary') && String(getSelection())) return;
+      e.preventDefault();
+      const top = card.getBoundingClientRect().top;
+      details.open = !details.open;
+      card.classList.toggle('open', details.open);
+      window.scrollBy({ top: card.getBoundingClientRect().top - top, behavior: 'instant' });
+    });
+  });
+}
+
 /* ─── Smooth scroll ─── */
 function initScroll() {
   const nav = document.querySelector('nav');
@@ -168,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTyping();
   initScrollAnim();
   initVideos();
+  initDetails();
   initScroll();
   calcAge();
 });

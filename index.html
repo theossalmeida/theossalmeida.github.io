@@ -154,6 +154,31 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Detalhes técnicos</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Arquitetura</dt>
+              <dd>Núcleo de domínio puro e determinístico, sem dependência de UI ou rede, separado de serviços e interface em pacotes Swift. A versão Windows/Linux, em Rust, replica o mesmo contrato, validada pelas mesmas fixtures.</dd>
+            </div>
+            <div>
+              <dt>Decisões técnicas</dt>
+              <dd>O sync entre Macs guarda conjuntos de fatos, não totais. A união é idempotente e comutativa, então reenvios e máquinas fora de ordem convergem para o mesmo progresso, sem recompensa em dobro.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>O estado de todos os repositórios vem em uma única query GraphQL. O intervalo se adapta à atividade e ao rate limit restante, e o FSEvents detecta mudanças locais no Git sem polling.</dd>
+            </div>
+            <div>
+              <dt>Segurança</dt>
+              <dd>Login por Device Flow, com tokens apenas no Keychain. As chamadas ao GitHub só aceitam HTTPS para hosts permitidos e recusam redirects. O sync é opt-in e envia digests HMAC no lugar de commits e nomes de repositórios.</dd>
+            </div>
+            <div>
+              <dt>Testes e qualidade</dt>
+              <dd>Cerca de 1.500 testes em Swift e 550 em Rust, com relógio, rede e cofre de credenciais injetados. O CI compila e testa a cada push.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- PTCG Treino -->
@@ -178,6 +203,31 @@
             <span class="ptag ptag-orange">Cloudflare</span>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Detalhes técnicos</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Arquitetura</dt>
+              <dd>Motor de regras em Rust compilado para WebAssembly, rodando em um Web Worker, com interface em React. A partida acontece toda no navegador; um Cloudflare Worker com D1 guarda só decks e cenários.</dd>
+            </div>
+            <div>
+              <dt>Decisões técnicas</dt>
+              <dd>Os efeitos são indexados pelo texto normalizado da carta, então uma implementação cobre todas as reimpressões. Carta sem implementação correta é recusada, nunca aproximada. O estado é clonável e toda aleatoriedade vem de uma semente, o que torna qualquer partida reproduzível.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>A IA difícil usa ISMCTS com orçamento de 400 ms por decisão. Ela sorteia 48 mundos possíveis a partir do que o jogador pode ver, sem espiar informação oculta, e roda fora da thread da interface.</dd>
+            </div>
+            <div>
+              <dt>Segurança</dt>
+              <dd>Acesso só para convidados, com JWT validado no servidor. Queries parametrizadas e isoladas por usuário, limites de tamanho e quantidade, e CSP restritiva.</dd>
+            </div>
+            <div>
+              <dt>Testes e qualidade</dt>
+              <dd>Mais de 370 testes no motor, fuzzing com milhares de partidas no CI e testes de ponta a ponta com Playwright.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- AI Monitor Widget -->
@@ -205,6 +255,23 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Detalhes técnicos</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Arquitetura</dt>
+              <dd>Camada só de exibição: um único arquivo JSX no Übersicht lê o JSON que o claude-monitor já mantém. Não há backend, build nem estado duplicado.</dd>
+            </div>
+            <div>
+              <dt>Decisões técnicas</dt>
+              <dd>Dados com mais de 15 minutos são tratados como desatualizados. O arrasto altera o DOM direto, sem re-render a cada movimento, e a posição sobrevive a reinícios.</dd>
+            </div>
+            <div>
+              <dt>Segurança</dt>
+              <dd>Somente leitura, sem rede e sem credenciais. O e-mail da conta aparece mascarado por padrão, seguro para compartilhar a tela.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- Job Hunter -->
@@ -229,6 +296,31 @@
             <span class="ptag ptag-purple">GitHub Actions</span>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Detalhes técnicos</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Arquitetura</dt>
+              <dd>Pipeline em Python no GitHub Actions: coleta, filtro, pontuação, geração de PDF e e-mail. O estado fica versionado no próprio repositório, sem servidor nem banco para manter.</dd>
+            </div>
+            <div>
+              <dt>Decisões técnicas</dt>
+              <dd>O modelo responde perguntas tipadas e o código calcula a nota, com tetos para bloqueios como visto e senioridade. Se o modelo principal falha, a pontuação cai para o Claude. O CV só pode usar fatos do perfil.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>Filtros baratos de cargo, local e idade rodam antes do LLM, há teto de avaliações por rodada e o perfil usa prompt caching. Vagas repetidas são descartadas por fingerprint.</dd>
+            </div>
+            <div>
+              <dt>Segurança</dt>
+              <dd>Dados de contato são removidos do perfil antes de qualquer chamada a LLM, e as credenciais ficam em secrets do repositório.</dd>
+            </div>
+            <div>
+              <dt>Testes e qualidade</dt>
+              <dd>Saídas estruturadas validadas com Pydantic e testes com fixtures de cada fonte, executados a cada PR.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- Deuxcerie -->
@@ -266,6 +358,27 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Detalhes técnicos</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Arquitetura</dt>
+              <dd>Loja em Next.js e API em .NET com Minimal APIs, PostgreSQL via Dapper e imagens no Cloudflare R2. Os dois serviços rodam em Docker no Fly.io, em São Paulo.</dd>
+            </div>
+            <div>
+              <dt>Decisões técnicas</dt>
+              <dd>O checkout cria uma sessão, e o pedido só nasce quando o pagamento é confirmado. Pedido, itens e transação são gravados juntos ou não são gravados, e eventos repetidos não duplicam pedidos.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>SQL explícito com Dapper, timeouts por rota e backoff exponencial no cliente ao consultar o status do pagamento.</dd>
+            </div>
+            <div>
+              <dt>Segurança</dt>
+              <dd>Preços são conferidos no servidor contra o catálogo, e o valor pago contra o valor da sessão. Uploads são validados pelos bytes do arquivo, com rate limiting por IP e CSP no frontend.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- DeuxOrders -->
@@ -310,6 +423,31 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Detalhes técnicos</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Arquitetura</dt>
+              <dd>Clean Architecture em quatro camadas, com regras de negócio nas entidades. Web, iOS e agentes de IA usam a mesma API; a camada MCP expõe 53 operações sem reimplementar nenhuma regra.</dd>
+            </div>
+            <div>
+              <dt>Decisões técnicas</dt>
+              <dd>Valores em centavos inteiros, para evitar erro de ponto flutuante. Eventos de domínio lançam o pagamento no caixa junto com o pedido, e a concorrência otimista impede que uma edição sobrescreva outra.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>Leituras sem tracking, agregações feitas no PostgreSQL, índices compostos nas listagens e índices trigram para busca por nome. Imagens de referência sobem direto ao R2 por URL pré-assinada.</dd>
+            </div>
+            <div>
+              <dt>Segurança</dt>
+              <dd>JWT com papéis, senhas com BCrypt, rate limiting reforçado no login e trilha de auditoria no caixa. Na web, a sessão fica em cookie httpOnly com SameSite strict.</dd>
+            </div>
+            <div>
+              <dt>Testes e qualidade</dt>
+              <dd>Testes unitários e de integração contra um PostgreSQL real no CI, com ambiente de homologação separado e migrations executadas antes de cada deploy.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- Landing Page -->
@@ -323,13 +461,12 @@
             <h3 class="pcard-title">Deux Landing Page</h3>
             <span class="status status-live"><span class="status-dot"></span> live</span>
           </div>
-          <p class="pcard-desc">Landing page interativa para a marca Deuxcerie. Animações scroll-triggered, design system customizado e integração com Gemini AI para features interativas.</p>
+          <p class="pcard-desc">Landing page interativa para a marca Deuxcerie. Animações ativadas por scroll e design system próprio.</p>
           <div class="pcard-tags">
             <span class="ptag ptag-blue">React</span>
             <span class="ptag ptag-blue">TypeScript</span>
             <span class="ptag ptag-blue">Vite</span>
             <span class="ptag ptag-purple">Tailwind CSS</span>
-            <span class="ptag ptag-orange">Gemini AI</span>
           </div>
           <div class="pcard-links">
             <a href="https://github.com/theossalmeida/deuxcerie-landingpage" target="_blank" class="pcard-link">
@@ -342,6 +479,23 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Detalhes técnicos</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Arquitetura</dt>
+              <dd>Página única em React e Vite, gerada como site estático. As seções ficam em um só arquivo, por escolha: o escopo não justifica mais abstração.</dd>
+            </div>
+            <div>
+              <dt>Decisões técnicas</dt>
+              <dd>Design system próprio com tokens de cor e tipografia em variáveis CSS, aplicado com Tailwind 4.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>Animações disparadas só quando a seção entra na tela e imagens abaixo da dobra com lazy loading.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- Discord Bot -->
@@ -368,6 +522,27 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Detalhes técnicos</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Arquitetura</dt>
+              <dd>Worker assíncrono em Python com uma fila independente por servidor, empacotado em Docker com FFmpeg e publicado no Fly.io.</dd>
+            </div>
+            <div>
+              <dt>Decisões técnicas</dt>
+              <dd>As URLs de áudio do YouTube expiram, então o link é resolvido de novo logo antes de tocar. Se uma faixa falha, o bot avisa e segue para a próxima.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>A busca traz só título e link, sem extrair formatos de áudio duas vezes. O trabalho bloqueante roda em threads com timeout, sem travar os outros servidores.</dd>
+            </div>
+            <div>
+              <dt>Segurança</dt>
+              <dd>Token e cookies entram por variáveis de ambiente, fora da imagem e do Git, e o arquivo temporário de cookies tem permissão restrita.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- Flight Monitor -->
@@ -396,6 +571,23 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Detalhes técnicos</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Arquitetura</dt>
+              <dd>Processo agendado em Python: lê as rotas de um JSON, consulta o Google Flights, compara com o menor preço salvo e avisa por WhatsApp.</dd>
+            </div>
+            <div>
+              <dt>Decisões técnicas</dt>
+              <dd>Ida e volta são monitoradas de forma independente, o que cobre viagens que voltam de outra cidade. O alerta só sai quando há um novo mínimo, já com a melhor data e o link de compra.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>A consulta usa HTTP direto e só abre um navegador com Playwright quando a requisição falha. Um erro em uma data não interrompe as demais.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <!-- Timesheet Extractor -->
@@ -426,6 +618,31 @@
             </a>
           </div>
         </div>
+        <details class="more pcard-more">
+          <summary class="more-toggle">Detalhes técnicos</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Arquitetura</dt>
+              <dd>Frontend em Next.js, API em FastAPI, metadados em PostgreSQL e arquivos em bucket privado no Cloudflare R2. A extração roda em segundo plano e continua mesmo se o usuário sair.</dd>
+            </div>
+            <div>
+              <dt>Decisões técnicas</dt>
+              <dd>O sistema avalia a qualidade do texto, não só se ele existe, e assim detecta PDFs com fontes embaralhadas que parecem nativos. A IA entra só como fallback, com o custo de cada chamada registrado em reais.</dd>
+            </div>
+            <div>
+              <dt>Performance</dt>
+              <dd>Upload em partes de 8 MB para documentos de até 200 MB. Arquivos já processados pela equipe são reconhecidos por hash e reaproveitados.</dd>
+            </div>
+            <div>
+              <dt>Segurança</dt>
+              <dd>Senhas com Argon2id, sessões revogáveis guardadas apenas como hash, limite de tentativas e isolamento por equipe em cada consulta.</dd>
+            </div>
+            <div>
+              <dt>Testes e qualidade</dt>
+              <dd>Mais de 350 testes no backend, incluindo isolamento entre equipes em um PostgreSQL real.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
     </div>
@@ -445,6 +662,37 @@
         <div class="exp-top">
           <div>
             <div class="exp-role">Engenheiro de Software</div>
+            <div class="exp-co">Partnr</div>
+          </div>
+          <span class="exp-period">Jun 2026 — Presente</span>
+        </div>
+        <p class="exp-desc">Pipelines de dados, APIs e automação de notícias.</p>
+        <div class="pcard-tags">
+          <span class="ptag ptag-blue">Python</span>
+          <span class="ptag ptag-blue">TypeScript</span>
+          <span class="ptag ptag-green">ETL</span>
+          <span class="ptag ptag-purple">REST APIs</span>
+        </div>
+        <details class="more exp-more">
+          <summary class="more-toggle">Ver mais</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Descrição</dt>
+              <dd>Desenvolvimento de pipelines de ETL, novas rotas na API e integração de novos portais de dados ao sistema da empresa.</dd>
+            </div>
+            <div>
+              <dt>Resultados</dt>
+              <dd>Entrega da automação de notícias, com agrupamento em threads e detecção de trending topics.</dd>
+              <dd>Redução de 75% no tempo entre a publicação da notícia e a entrega ao cliente.</dd>
+            </div>
+          </dl>
+        </details>
+      </div>
+
+      <div class="exp-item animate-left">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Engenheiro de Software</div>
             <div class="exp-co">Deuxcerie</div>
           </div>
           <span class="exp-period">Jan 2026 — Presente</span>
@@ -459,6 +707,20 @@
           <span class="ptag ptag-purple">Dapper</span>
           <span class="ptag ptag-purple">EF Core</span>
         </div>
+        <details class="more exp-more">
+          <summary class="more-toggle">Ver mais</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Descrição</dt>
+              <dd>Responsável único pela tecnologia do negócio: sistema de gestão (pedidos, estoque, clientes e caixa), e-commerce e infraestrutura.</dd>
+            </div>
+            <div>
+              <dt>Resultados</dt>
+              <dd>Redução de mais de 98% nos pedidos atrasados.</dd>
+              <dd>Fechamento de caixa reduzido de 3 dias para 1, com fluxos financeiros automatizados.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <div class="exp-item animate-left">
@@ -477,6 +739,26 @@
           <span class="ptag ptag-purple">SQL Avançado</span>
           <span class="ptag ptag-blue">Análise de Dados</span>
         </div>
+        <details class="more exp-more">
+          <summary class="more-toggle">Ver mais</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Descrição</dt>
+              <dd>Desenvolvimento de queries e manutenção das bases do time comercial.</dd>
+              <dd>Criação de dashboards para diversas áreas, automatizando rotinas diárias com dados confiáveis.</dd>
+              <dd>Análises exploratórias para identificar oportunidades de negócio.</dd>
+            </div>
+            <div>
+              <dt>Resultados</dt>
+              <dd>Criação de uma tabela unificada que se tornou a base dos dashboards e automações da empresa, eliminando divergências entre relatórios.</dd>
+              <dd>Criação e manutenção de dashboards para CRM e Mídia, com mais agilidade no dia a dia e dados consistentes.</dd>
+            </div>
+            <div>
+              <dt>Achievements</dt>
+              <dd>Aumento salarial de 40% por performance.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       <div class="exp-item animate-left">
@@ -490,11 +772,32 @@
         <p class="exp-desc">Desenvolvimento de ferramentas de backend e automações Python para processos críticos de engenharia. Testes automatizados com Pytest, padronização de ambientes com Docker e documentação técnica de APIs e fluxos de dados.</p>
         <div class="pcard-tags">
           <span class="ptag ptag-blue">Python</span>
+          <span class="ptag ptag-green">OrcaFlex</span>
           <span class="ptag ptag-green">Pytest</span>
           <span class="ptag ptag-blue">Docker</span>
           <span class="ptag ptag-orange">Automação</span>
           <span class="ptag ptag-purple">FastAPI</span>
         </div>
+        <details class="more exp-more">
+          <summary class="more-toggle">Ver mais</summary>
+          <dl class="more-list">
+            <div>
+              <dt>Descrição</dt>
+              <dd>Desenvolvimento de automações e funcionalidades para o sistema de engenharia, com validações e cálculos integrados ao OrcaFlex.</dd>
+              <dd>Criação de testes e rotinas de QA para garantir a confiabilidade dos resultados.</dd>
+              <dd>Automação de rotinas de diversas áreas da empresa.</dd>
+            </div>
+            <div>
+              <dt>Resultados</dt>
+              <dd>Economia de 20 mil por ano com mais de 50 rotinas desenvolvidas em uma nova plataforma, em menos de 8 meses.</dd>
+              <dd>Pipelines de validação automática em commits e pushes, com mais confiança e agilidade nas entregas.</dd>
+            </div>
+            <div>
+              <dt>Achievements</dt>
+              <dd>Duas premiações em dinheiro: pela migração das automações e pelo aplicativo de gestão de engenharia.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
     </div>
